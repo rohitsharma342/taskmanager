@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class AppTheme {
-  static const Color primaryColor = Color(0xFF00BDA7);
+  static const Color primaryColor = Color(0xFFE53E3E);
   static const Color backgroundColor = Color(0xFF121212);
   static const Color surfaceColor = Color(0xFF1E1E1E);
   static const Color cardColor = Color(0xFF2A2A2A);
@@ -14,6 +14,9 @@ class AppTheme {
   static const Color lowPriority = Color(0xFF81C784);
   static const Color mediumPriority = Color(0xFFFFB74D);
   static const Color highPriority = Color(0xFFFF5252);
+  static const Color accentRed = Color(0xFFFF6B6B);
+  static const Color darkRed = Color(0xFFC53030);
+  static const Color lightRed = Color(0xFFFED7D7);
 
   static ThemeData get darkTheme {
     return ThemeData(
@@ -23,9 +26,10 @@ class AppTheme {
       scaffoldBackgroundColor: backgroundColor,
       colorScheme: const ColorScheme.dark(
         primary: primaryColor,
-        secondary: primaryColor,
+        secondary: accentRed,
         surface: surfaceColor,
         error: errorColor,
+        tertiary: darkRed,
       ),
       appBarTheme: AppBarTheme(
         backgroundColor: backgroundColor,
@@ -178,6 +182,120 @@ class AppTheme {
         ),
         behavior: SnackBarBehavior.floating,
       ),
+      progressIndicatorTheme: const ProgressIndicatorThemeData(
+        color: primaryColor,
+        linearTrackColor: surfaceColor,
+        circularTrackColor: surfaceColor,
+      ),
+      switchTheme: SwitchThemeData(
+        thumbColor: MaterialStateProperty.resolveWith<Color>(
+          (Set<MaterialState> states) {
+            if (states.contains(MaterialState.selected)) {
+              return primaryColor;
+            }
+            return textSecondary;
+          },
+        ),
+        trackColor: MaterialStateProperty.resolveWith<Color>(
+          (Set<MaterialState> states) {
+            if (states.contains(MaterialState.selected)) {
+              return primaryColor.withOpacity(0.5);
+            }
+            return surfaceColor;
+          },
+        ),
+      ),
+      checkboxTheme: CheckboxThemeData(
+        fillColor: MaterialStateProperty.resolveWith<Color>(
+          (Set<MaterialState> states) {
+            if (states.contains(MaterialState.selected)) {
+              return primaryColor;
+            }
+            return Colors.transparent;
+          },
+        ),
+        checkColor: MaterialStateProperty.all(Colors.white),
+        side: const BorderSide(color: textSecondary, width: 2),
+      ),
+      radioTheme: RadioThemeData(
+        fillColor: MaterialStateProperty.resolveWith<Color>(
+          (Set<MaterialState> states) {
+            if (states.contains(MaterialState.selected)) {
+              return primaryColor;
+            }
+            return textSecondary;
+          },
+        ),
+      ),
     );
+  }
+
+  static ThemeData get lightTheme {
+    return ThemeData(
+      useMaterial3: true,
+      brightness: Brightness.light,
+      primaryColor: primaryColor,
+      scaffoldBackgroundColor: Colors.white,
+      colorScheme: const ColorScheme.light(
+        primary: primaryColor,
+        secondary: accentRed,
+        surface: Color(0xFFF7FAFC),
+        error: errorColor,
+        tertiary: darkRed,
+        background: Colors.white,
+      ),
+      appBarTheme: AppBarTheme(
+        backgroundColor: Colors.white,
+        elevation: 0,
+        centerTitle: true,
+        titleTextStyle: GoogleFonts.nunito(
+          fontSize: 20,
+          fontWeight: FontWeight.w700,
+          color: const Color(0xFF1A202C),
+        ),
+        iconTheme: const IconThemeData(color: Color(0xFF1A202C)),
+      ),
+      cardTheme: CardThemeData(
+        color: Colors.white,
+        elevation: 2,
+        shadowColor: Colors.black.withOpacity(0.1),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(16),
+        ),
+      ),
+      floatingActionButtonTheme: const FloatingActionButtonThemeData(
+        backgroundColor: primaryColor,
+        foregroundColor: Colors.white,
+        elevation: 8,
+      ),
+    );
+  }
+
+  static Color getPriorityColor(String priority) {
+    switch (priority.toLowerCase()) {
+      case 'high':
+        return primaryColor;
+      case 'medium':
+        return mediumPriority;
+      case 'low':
+        return lowPriority;
+      default:
+        return textSecondary;
+    }
+  }
+
+  static Color getStatusColor(String status) {
+    switch (status.toLowerCase()) {
+      case 'completed':
+        return successColor;
+      case 'in_progress':
+        return primaryColor;
+      case 'pending':
+        return warningColor;
+      case 'overdue':
+        return errorColor;
+      default:
+        return textSecondary;
+    }
   }
 }
